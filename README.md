@@ -1,92 +1,52 @@
-import logging
-import re
-import shutil
-import sys
-from pathlib import Path
+<div align="center">
 
-# Configure structured logging
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S",
-)
-logger = logging.getLogger(__name__)
+![Sanjiv Kumar - Senior Azure DevOps Engineer](./devops-profile-banner.png)
 
+# Hi, I'm Sanjiv Kumar 👋
+### Senior Azure DevOps Engineer | Cloud Architect | Automation Enthusiast
 
-def copy_banner_asset(source: Path, destination: Path) -> None:
-    """Copies the banner image to a clean repository-ready filename."""
-    if not source.exists():
-        raise FileNotFoundError(f"Source banner image not found at: {source}")
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/your-profile)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/your-username)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:your.email@example.com)
 
-    shutil.copy2(source, destination)
-    logger.info(
-        f"Banner asset prepared: {destination} ({destination.stat().st_size:,} bytes)"
-    )
+</div>
 
+---
 
-def update_readme_header(readme_path: Path, banner_filename: str) -> None:
-    """Removes legacy typing SVG if present and prepends the profile banner cleanly."""
-    if not readme_path.exists():
-        raise FileNotFoundError(f"README file not found at: {readme_path}")
+### 👨‍💻 About Me
 
-    content = readme_path.read_text(encoding="utf-8")
+I am a **Senior Azure DevOps Engineer** passionate about building scalable cloud infrastructure, automating end-to-end CI/CD pipelines, and implementing DevSecOps best practices. I help engineering teams ship faster, safer, and with zero-downtime deployments.
 
-    # 1. Remove earlier animated typing SVG block safely using regex
-    typing_svg_pattern = re.compile(
-        r'<a\s+href="https://git\.io/typing-svg"[^>]*>.*?</a>\s*',
-        re.DOTALL | re.IGNORECASE,
-    )
-    content, removed_count = typing_svg_pattern.subn("", content)
-    if removed_count:
-        logger.info("Removed legacy typing SVG block from README.")
+- ☁️ **Cloud & Infrastructure:** Designing resilient, cost-optimized architectures on **Microsoft Azure**.
+- ⚙️ **Infrastructure as Code (IaC):** Automating multi-environment provisioning using **Terraform**, **Bicep**, and **ARM Templates**.
+- 🚀 **CI/CD & Automation:** Building enterprise-grade pipelines in **Azure DevOps** and **GitHub Actions**.
+- ☸️ **Containers & Orchestration:** Managing production workloads on **Azure Kubernetes Service (AKS)** and **Docker**.
+- 🔒 **DevSecOps & Observability:** Integrating security scanning, RBAC, Azure Monitor, Prometheus, and Grafana.
 
-    # 2. Construct the Markdown banner block
-    banner_block = (
-        '<div align="center">\n\n'
-        f"![Sanjiv Kumar - Senior Azure DevOps Engineer](./{banner_filename})\n\n"
-        "</div>\n\n"
-    )
+---
 
-    target_heading = "# Hi, I'm Sanjiv Kumar 👋"
+### 🛠️ Tech Stack & Tools
 
-    # 3. Ensure idempotency (avoid adding duplicate banners if script runs twice)
-    if f"./{banner_filename}" in content:
-        logger.warning("Banner reference already exists in README. Skipping insertion.")
-    elif target_heading in content:
-        content = content.replace(target_heading, f"{banner_block}{target_heading}", 1)
-        logger.info("Prepended profile banner before the main heading.")
-    else:
-        logger.warning(
-            f"Target heading '{target_heading}' not found. Prepending banner to top of file."
-        )
-        content = f"{banner_block}{content}"
+<div align="left">
 
-    readme_path.write_text(content, encoding="utf-8")
-    logger.info(
-        f"Successfully updated README: {readme_path} ({readme_path.stat().st_size:,} bytes)"
-    )
+**Cloud Platforms**
+![Microsoft Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=for-the-badge&logo=microsoft-azure&logoColor=white)
 
+**CI/CD & Version Control**
+![Azure DevOps](https://img.shields.io/badge/Azure_DevOps-0078D7?style=for-the-badge&logo=azure-devops&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 
-def main() -> None:
-    """Main execution pipeline for updating GitHub profile assets."""
-    base_dir = Path("/mnt/data")
-    readme_file = base_dir / "README.md"
-    source_image = base_dir / "a_wide_polished_devops_tech_profile_banner_image.png"
-    target_banner = base_dir / "devops-profile-banner.png"
+**Containers & Orchestration**
+![Kubernetes](https://img.shields.io/badge/Kubernetes_(AKS)-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Helm](https://img.shields.io/badge/Helm-0F1689?style=for-the-badge&logo=helm&logoColor=white)
 
-    try:
-        copy_banner_asset(source=source_image, destination=target_banner)
-        update_readme_header(
-            readme_path=readme_file, banner_filename=target_banner.name
-        )
-        logger.info("Profile asset update completed successfully.")
-    except FileNotFoundError as err:
-        logger.error(f"Missing required file: {err}")
-        sys.exit(1)
-    except Exception as err:
-        logger.exception(f"Unexpected error occurred during execution: {err}")
-        sys.exit(1)
+**Infrastructure as Code & Configuration**
+![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
+![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=for-the-badge&logo=ansible&logoColor=white)
 
-
-if __name__ == "__main__":
-    main()
+**Scripting & Monitoring**
+![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
+![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)
+![Python](
